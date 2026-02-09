@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tazweej",
+  "compatibility_date": "2025-09-06",
+  "main": "virtual:photon:cloudflare:server-entry",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tazweej-database",
+      "database_id": "my-vike-demo-database",
+      "migrations_dir": "database/migrations"
+    }
+  ]
+}
