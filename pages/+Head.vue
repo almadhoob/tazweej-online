@@ -2,6 +2,7 @@
 
 <template>
   <link rel="icon" :href="logoUrl" />
+  <meta name="theme-color" content="#f5efe6" />
 </template>
 
 <script setup lang="ts">

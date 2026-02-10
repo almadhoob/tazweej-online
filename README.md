@@ -1,60 +1,79 @@
 # Tazweej
 
-A Sharia-compliant matchmaking platform.
+Tazweej is an open-source, not-for-profit, Sharia-compliant matchmaking platform. It centers privacy, mediated
+communication, and consent-first workflows for serious marriage proposals.
 
-## Contents
+## MVP Highlights
 
-- [Vike](#vike)
-  - [Plus files](#plus-files)
-  - [Routing](#routing)
-  - [SSR](#ssr)
-  - [HTML Streaming](#html-streaming)
-- [Photon](#photon)
+- No public directory of seekers.
+- Seekers register themselves and choose a matchmaker.
+- Matchmakers mediate proposals and consent steps.
+- Sharia-aware validation for marriage types.
+- Wali involvement captured where required.
 
-## Vike
+## Tech Stack
 
-This app is ready to start. It's powered by [Vike](https://vike.dev) and [Vue](https://vuejs.org/guide/quick-start.html).
+- Vike + Vue + Vite
+- Hono + Telefunc
+- Auth.js (credentials provider stub)
+- Drizzle ORM + Cloudflare D1
+- TailwindCSS + daisyUI
 
-### Plus files
+## Local Development
 
-[The + files are the interface](https://vike.dev/config) between Vike and your code.
+1. Install dependencies:
 
-- [`+config.ts`](https://vike.dev/settings) — Settings (e.g. `<title>`)
-- [`+Page.vue`](https://vike.dev/Page) — The `<Page>` component
-- [`+data.ts`](https://vike.dev/data) — Fetching data (for your `<Page>` component)
-- [`+Layout.vue`](https://vike.dev/Layout) — The `<Layout>` component (wraps your `<Page>` components)
-- [`+Head.vue`](https://vike.dev/Head) - Sets `<head>` tags
-- [`/pages/_error/+Page.vue`](https://vike.dev/error-page) — The error page (rendered when an error occurs)
-- [`+onPageTransitionStart.ts`](https://vike.dev/onPageTransitionStart) and `+onPageTransitionEnd.ts` — For page transition animations
+```bash
+npm install
+```
 
-### Routing
+2. Configure secrets:
 
-[Vike's built-in router](https://vike.dev/routing) lets you choose between:
+```bash
+export AUTH_SECRET="replace-with-strong-secret"
+```
 
-- [Filesystem Routing](https://vike.dev/filesystem-routing) (the URL of a page is determined based on where its `+Page.vue` file is located on the filesystem)
-- [Route Strings](https://vike.dev/route-string)
-- [Route Functions](https://vike.dev/route-function)
+3. Create a D1 database (Cloudflare):
 
-### SSR
+```bash
+npm run wrangler d1 create tazweej-database
+```
 
-SSR is enabled by default. You can [disable it](https://vike.dev/ssr) for all or specific pages.
+4. Generate Drizzle migrations and apply them locally:
 
-### HTML Streaming
+```bash
+npm run drizzle:generate
+npm run drizzle:migrate
+```
 
-You can [enable/disable HTML streaming](https://vike.dev/stream) for all or specific pages.
+5. Generate Cloudflare types:
 
-## Photon
+```bash
+npm run generate-types
+```
 
-[Photon](https://photonjs.dev) is a next-generation infrastructure for deploying JavaScript servers.
+6. Start the dev server:
 
-See [Introducing Photon](https://vike.dev/blog/photon) and [Why Photon](https://photonjs.dev/why) to learn more.
+```bash
+npm run dev
+```
 
-## 📄 License
+## Deployment
+
+```bash
+npm run deploy
+```
+
+Make sure `wrangler.jsonc` has your actual D1 `database_id` and that you have run migrations in the target
+environment.
+
+## Authentication
+
+The MVP uses an Auth.js credentials provider stub for development. Replace this with a production provider before
+launch.
+
+## License
 
 Copyright (C) 2026 Tazweej Team
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, version 3.
-
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
-
-You should have received [a copy of the GNU Affero General Public License along with this program](./LICENSE). If not, see <https://www.gnu.org/licenses/>.
+Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only). See `LICENSE`.

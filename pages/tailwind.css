@@ -1,20 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap");
+
 @import "tailwindcss";
 @plugin "daisyui";
 
+:root {
+  --sand-0: #faf7f0;
+  --sand-1: #f5efe6;
+  --sand-2: #ece4d6;
+  --ink-0: #1f2933;
+  --ink-1: #31404b;
+  --accent-0: #8b5a2b;
+  --accent-1: #1f6f8b;
+  --accent-2: #c96c2b;
+}
+
 @layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    font-family: "Work Sans", "Inter", system-ui, -apple-system, sans-serif;
+    @apply text-[color:var(--ink-0)] bg-[color:var(--sand-0)];
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Crimson Pro", "Times New Roman", serif;
+    @apply tracking-tight text-[color:var(--ink-0)];
+  }
   h1 {
-    @apply mb-4 text-4xl font-bold tracking-tight text-gray-900;
+    @apply mb-4 text-4xl font-semibold;
   }
-  ul {
-    @apply list-disc pl-6;
+  h2 {
+    @apply mb-3 text-3xl font-semibold;
   }
-  ol {
-    @apply list-decimal pl-6;
+  h3 {
+    @apply mb-2 text-2xl font-semibold;
   }
   p {
-    @apply mb-2 mt-2;
+    @apply mb-2 mt-2 text-base leading-relaxed text-[color:var(--ink-1)];
   }
   a {
-    @apply text-blue-600 hover:text-pink-400 visited:text-blue-900;
+    @apply text-[color:var(--accent-1)] hover:text-[color:var(--accent-2)];
+  }
+  .alert {
+    @apply text-[color:var(--ink-0)];
+  }
+  #page-content {
+    @apply transition-opacity duration-300;
+  }
+  body.page-transition #page-content {
+    @apply opacity-0;
   }
 }

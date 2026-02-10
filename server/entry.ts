@@ -11,6 +11,13 @@ export default startApp() as unknown;
 function startApp() {
   const app = new Hono();
 
+  app.get("/health", (context) =>
+    context.json({
+      ok: true,
+      service: "tazweej",
+    }),
+  );
+
   apply(app, [
     // Make database available in Context as `context.db`
     dbMiddleware,

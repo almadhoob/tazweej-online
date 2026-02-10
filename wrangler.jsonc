@@ -1,14 +1,21 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "tazweej",
-  "compatibility_date": "2025-09-06",
-  "main": "virtual:photon:cloudflare:server-entry",
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "tazweej-database",
-      "database_id": "my-vike-demo-database",
-      "migrations_dir": "database/migrations"
-    }
-  ]
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "tazweej",
+	"compatibility_date": "2025-09-06",
+	"main": "virtual:photon:cloudflare:server-entry",
+	"routes": [
+		{
+			"pattern": "tazweej.online",
+			"custom_domain": true
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "tazweej-database",
+			"database_id": "2ac78272-f31d-4b0f-ab48-71ad3d1da4c1",
+			"migrations_dir": "database/migrations",
+			"remote": true
+		}
+	]
 }

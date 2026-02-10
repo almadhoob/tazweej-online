@@ -1,55 +1,111 @@
+<!--
+Copyright (C) 2026 Tazweej Team
+SPDX-License-Identifier: AGPL-3.0-only
+-->
+
 <!-- https://vike.dev/Layout -->
 
 <template>
-  <div class="layout">
-    <Sidebar>
-      <Logo />
-      <Link href="/"> Welcome </Link>
-      <Link href="/todo"> Todo </Link>
-      <Link href="/star-wars"> Data Fetching </Link>
-    </Sidebar>
-    <Content><slot /></Content>
+  <div data-theme="light" class="relative min-h-screen bg-[color:var(--sand-0)] text-[color:var(--ink-0)]">
+    <div
+      class="pointer-events-none absolute -top-32 right-[-6rem] h-72 w-72 rounded-full bg-gradient-to-br from-[color:var(--accent-1)]/30 via-transparent to-transparent blur-3xl"
+    ></div>
+    <div
+      class="pointer-events-none absolute left-[-4rem] top-40 h-72 w-72 rounded-full bg-gradient-to-br from-[color:var(--accent-2)]/25 via-transparent to-transparent blur-3xl"
+    ></div>
+    <div class="relative">
+      <header class="border-b border-[color:var(--sand-2)]/70 bg-white/70 backdrop-blur">
+        <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-6 py-4">
+          <a href="/" class="flex items-center gap-3">
+            <img src="../assets/logo.svg" alt="Tazweej" class="h-10 w-10" />
+            <div class="leading-tight">
+              <div class="text-lg font-semibold tracking-tight">Tazweej</div>
+              <div class="text-xs text-[color:var(--ink-1)]">Privacy-first matchmaking</div>
+            </div>
+          </a>
+          <nav class="hidden items-center gap-4 md:flex">
+            <a :class="navClass('/')" href="/">Home</a>
+            <a :class="navClass('/compliance')" href="/compliance">Compliance</a>
+            <a :class="navClass('/disclaimer')" href="/disclaimer">Disclaimer</a>
+            <a v-if="!isAuthed" :class="navClass('/login')" href="/login">Login</a>
+            <a v-else :class="navClass('/onboarding/role')" href="/onboarding/role">Dashboard</a>
+          </nav>
+          <div class="hidden items-center gap-3 md:flex">
+            <span v-if="roleLabel" class="badge badge-outline text-xs">{{ roleLabel }}</span>
+            <span v-if="profileHint" class="badge badge-ghost text-xs">{{ profileHint }}</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="page-content" class="mx-auto w-full max-w-6xl px-6 pb-16 pt-8">
+        <div class="md:hidden mb-6 flex flex-wrap gap-2">
+          <a :class="mobileNavClass('/')" href="/">Home</a>
+          <a :class="mobileNavClass('/compliance')" href="/compliance">Compliance</a>
+          <a :class="mobileNavClass('/disclaimer')" href="/disclaimer">Disclaimer</a>
+          <a v-if="!isAuthed" :class="mobileNavClass('/login')" href="/login">Login</a>
+          <a v-else :class="mobileNavClass('/onboarding/role')" href="/onboarding/role">Dashboard</a>
+        </div>
+
+        <slot />
+      </div>
+
+      <footer class="border-t border-[color:var(--sand-2)]/70 bg-white/60 py-8 text-sm text-[color:var(--ink-1)]">
+        <div class="mx-auto flex w-full max-w-6xl flex-col gap-2 px-6 md:flex-row md:items-center md:justify-between">
+          <div>© 2026 Tazweej. Open-source, not-for-profit matchmaking.</div>
+          <div class="flex flex-wrap gap-4">
+            <a href="/compliance">Sharia compliance</a>
+            <a href="/disclaimer">Disclaimer</a>
+            <a href="https://www.gnu.org/licenses/">AGPL-3.0</a>
+          </div>
+        </div>
+      </footer>
+    </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import Content from "../components/Content.vue";
-import Link from "../components/Link.vue";
-import Logo from "../components/Logo.vue";
-import Sidebar from "../components/Sidebar.vue";
+import { computed, onMounted, ref } from "vue";
+import { usePageContext } from "vike-vue/usePageContext";
+import { getMe } from "../telefunc/auth.telefunc";
+
+const pageContext = usePageContext();
+const me = ref<Awaited<ReturnType<typeof getMe>> | null>(null);
+
+const isAuthed = computed(() => Boolean(pageContext.session?.user?.id));
+const roleLabel = computed(() => {
+  const role = me.value?.user?.role;
+  if (!role) return null;
+  const map = { seeker: "Seeker", matchmaker: "Matchmaker", admin: "Admin" } as const;
+  return map[role as keyof typeof map] ?? null;
+});
+const profileHint = computed(() => {
+  if (!me.value?.user?.role) return null;
+  if (me.value.user.role === "seeker" && !me.value.seekerProfile) return "Profile incomplete";
+  if (me.value.user.role === "matchmaker" && !me.value.matchmakerProfile) return "Card incomplete";
+  return null;
+});
+
+const navClass = (href: string) =>
+  [
+    "text-sm font-medium transition",
+    isActive(href) ? "text-[color:var(--accent-2)]" : "text-[color:var(--ink-1)] hover:text-[color:var(--accent-1)]",
+  ].join(" ");
+
+const mobileNavClass = (href: string) =>
+  ["btn btn-sm btn-ghost", isActive(href) ? "text-[color:var(--accent-2)]" : "text-[color:var(--ink-1)]"].join(" ");
+
+const isActive = (href: string) => {
+  const current = pageContext.urlPathname || "/";
+  if (href === "/") return current === "/";
+  return current.startsWith(href);
+};
+
+onMounted(async () => {
+  if (!isAuthed.value) return;
+  try {
+    me.value = await getMe();
+  } catch {
+    me.value = null;
+  }
+});
 </script>
-
-<style>
-body {
-  margin: 0;
-  font-family: sans-serif;
-}
-* {
-  box-sizing: border-box;
-}
-a {
-  text-decoration: none;
-}
-</style>
-
-<style scoped>
-.layout {
-  display: flex;
-  max-width: 900px;
-  margin: auto;
-}
-.content {
-  padding: 20px;
-  padding-bottom: 50px;
-  min-height: 100vh;
-  flex-grow: 1;
-}
-/* Page Transition Animation */
-#page-content {
-  opacity: 1;
-  transition: opacity 0.3s ease-in-out;
-}
-body.page-transition #page-content {
-  opacity: 0;
-}
-</style>

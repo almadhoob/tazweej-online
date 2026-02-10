@@ -1,6 +1,19 @@
+<!--
+Copyright (C) 2026 Tazweej Team
+SPDX-License-Identifier: AGPL-3.0-only
+-->
+
 <template>
-  <h1>{{ heading }}</h1>
-  <p>{{ abortReason }}</p>
+  <div class="card border border-[color:var(--sand-2)] bg-white/80 shadow-sm">
+    <div class="card-body">
+      <h1 class="text-3xl">{{ heading }}</h1>
+      <p>{{ abortReason }}</p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/" class="btn btn-primary">Return Home</a>
+        <a href="/disclaimer" class="btn btn-ghost">Disclaimer</a>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script lang="ts" setup>

@@ -7,10 +7,10 @@ import vikeVue from "vike-vue/config";
 
 export default {
   // https://vike.dev/head-tags
-  title: "My Vike App",
-  description: "Demo showcasing Vike",
+  title: "Tazweej",
+  description: "A privacy-first, Sharia-compliant matchmaking platform.",
 
-  passToClient: ["user"],
+  passToClient: ["session"],
   extends: [vikeVue, vikePhoton],
 
   // https://vike.dev/vike-photon
