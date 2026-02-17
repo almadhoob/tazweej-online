@@ -1,5 +1,5 @@
 <!--
-Copyright (C) 2026 Tazweej Team
+Copyright (C) 2026 Tazweej Online Team
 SPDX-License-Identifier: AGPL-3.0-only
 -->
 
@@ -63,8 +63,10 @@ SPDX-License-Identifier: AGPL-3.0-only
         <div v-if="proposal.requiresWali" class="card bg-[color:var(--sand-1)]">
           <div class="card-body">
             <h3 class="text-xl">Wali consent</h3>
-            <p class="text-sm text-[color:var(--ink-1)]">One or more seekers require wali consent before reveal.</p>
-            <button class="btn btn-ghost" :disabled="busy" @click="handleRecordWaliConsent">Record wali consent</button>
+            <p class="text-sm text-[color:var(--ink-1)]">
+              One or more seekers require Wali (Islamic legal guardian) consent before reveal.
+            </p>
+            <button class="btn btn-ghost" :disabled="busy" @click="handleRecordWaliConsent">Record Wali consent</button>
           </div>
         </div>
 
@@ -166,7 +168,7 @@ const handleRecordWaliConsent = async () => {
     await recordWaliConsentAction(proposal.value.id);
     await load();
   } catch (err) {
-    error.value = err instanceof Error ? err.message : "Unable to record wali consent.";
+    error.value = err instanceof Error ? err.message : "Unable to record Wali consent.";
   } finally {
     busy.value = false;
   }

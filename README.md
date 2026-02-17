@@ -1,15 +1,14 @@
-# Tazweej
+# Tazweej Online
 
-Tazweej is an open-source, not-for-profit, Sharia-compliant matchmaking platform. It centers privacy, mediated
-communication, and consent-first workflows for serious marriage proposals.
+Tazweej Online is a Shariah-compliant, non-profit, privacy-first matchmaking platform. It centers privacy, mediated communication, and Shariah-compliant workflows for serious marriage proposals. The platform is designed to comply with Islamic principles, and it is licensed as an open-source Waqf for the benefit of Muslims worldwide.
 
 ## MVP Highlights
 
 - No public directory of seekers.
 - Seekers register themselves and choose a matchmaker.
 - Matchmakers mediate proposals and consent steps.
-- Sharia-aware validation for marriage types.
-- Wali involvement captured where required.
+- Shariah-aware validation for different marriage types.
+- Wali (Islamic legal guardian) involvement where required.
 
 ## Tech Stack
 
@@ -74,6 +73,6 @@ launch.
 
 ## License
 
-Copyright (C) 2026 Tazweej Team
+Copyright (C) 2026 Tazweej Online Team
 
 Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only). See `LICENSE`.

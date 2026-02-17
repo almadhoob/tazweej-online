@@ -1,13 +1,13 @@
 {
   "name": "tazweej",
   "version": "1.0.0",
-  "description": "An open-source, not-for-profit, Sharia-compliant matchmaking platform.",
-  "author": "Tazweej Team",
+  "description": "A Shariah-compliant, non-profit, privacy-first matchmaking platform.",
+  "author": "Tazweej Online Team",
   "license": "AGPL-3.0-only",
   "private": false,
   "repository": {
     "type": "git",
-    "url": "https://github.com/tazweej/tazweej.git"
+    "url": "https://github.com/founders-bh/tazweej-online.git"
   },
   "engines": {
     "node": ">=24.13.0"
@@ -37,7 +37,8 @@
     "vike": "^0.4.252",
     "vike-photon": "^0.1.24",
     "vike-vue": "^0.9.10",
-    "vue": "^3.5.27"
+    "vue": "^3.5.27",
+    "vue-i18n": "^11.2.8"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",

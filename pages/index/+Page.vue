@@ -1,78 +1,92 @@
 <!--
-Copyright (C) 2026 Tazweej Team
+Copyright (C) 2026 Tazweej Online Team
 SPDX-License-Identifier: AGPL-3.0-only
 -->
 
+<script lang="ts" setup>
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
+</script>
+
 <template>
-  <section class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+  <section class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center animate-fade-in-up">
     <div>
-      <div class="badge badge-outline mb-4">Open-source · Not-for-profit</div>
-      <h1 class="text-5xl leading-tight md:text-6xl">A privacy-first path to marriage, guided with dignity.</h1>
-      <p class="text-lg text-[color:var(--ink-1)]">
-        Tazweej is a Sharia-compliant matchmaking platform that centers guardianship, consent, and mediated
-        communication. Seekers register themselves, choose a matchmaker, and progress through proposals without public
-        browsing.
+      <div class="badge badge-outline mb-4">{{ t("index_badge") }}</div>
+      <h1
+        class="text-5xl leading-tight md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[color:var(--ink-0)] to-[color:var(--accent-1)]"
+      >
+        {{ t("index_title") }}
+      </h1>
+      <p class="text-lg text-[color:var(--ink-1)] mt-4 mb-8">
+        {{ t("index_description") }}
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
-        <a class="btn btn-primary" href="/login">Sign in to start</a>
-        <a class="btn btn-ghost" href="/compliance">Read compliance rules</a>
+        <a class="btn btn-primary btn-lg shadow-lg hover:shadow-xl transition-all" href="/login">{{
+          t("sign_in_start")
+        }}</a>
+        <a class="btn btn-ghost btn-lg" href="/compliance">{{ t("read_compliance") }}</a>
       </div>
-      <div class="mt-6 flex flex-wrap gap-4 text-sm text-[color:var(--ink-1)]">
+      <div class="mt-8 flex flex-wrap gap-4 text-sm text-[color:var(--ink-1)]">
         <div class="flex items-center gap-2">
-          <span class="badge badge-sm badge-success"></span>
-          <span>No public directory</span>
+          <span class="badge badge-xs badge-success indicator-item"></span>
+          <span>{{ t("no_public_directory") }}</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="badge badge-sm badge-success"></span>
-          <span>Wali-first support</span>
+          <span class="badge badge-xs badge-success"></span>
+          <span>{{ t("wali_first_support") }}</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="badge badge-sm badge-success"></span>
-          <span>Consent audit trail</span>
+          <span class="badge badge-xs badge-success"></span>
+          <span>{{ t("consent_audit_trail") }}</span>
         </div>
       </div>
     </div>
-    <div class="card border border-[color:var(--sand-2)] bg-white/80 shadow-sm">
+    <div
+      class="card border border-[color:var(--sand-2)] bg-white/80 shadow-xl hover:shadow-2xl transition-all duration-300"
+    >
       <div class="card-body gap-4">
-        <h2 class="text-3xl">How it works</h2>
+        <h2 class="text-3xl font-serif">{{ t("how_it_works") }}</h2>
         <ul class="steps steps-vertical">
-          <li class="step step-primary">Create your seeker or matchmaker account</li>
-          <li class="step step-primary">Seekers choose a matchmaker to represent them</li>
-          <li class="step">Matchmakers exchange proposals with pseudonymous summaries</li>
-          <li class="step">Consent and wali steps are recorded before reveal</li>
+          <li class="step step-primary">{{ t("step_1") }}</li>
+          <li class="step step-primary">{{ t("step_2") }}</li>
+          <li class="step">{{ t("step_3") }}</li>
+          <li class="step">{{ t("step_4") }}</li>
         </ul>
-        <div class="alert bg-[color:var(--sand-1)] text-sm">
+        <div class="alert bg-[color:var(--sand-1)] text-sm shadow-inner">
           <span>
-            Tazweej does not provide legal or religious rulings. Users are responsible for compliance with local law and
-            scholarly guidance.
+            {{ t("disclaimer_text") }}
           </span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="mt-12 grid gap-6 md:grid-cols-3">
-    <div class="card border border-[color:var(--sand-2)] bg-white/80 shadow-sm">
+  <section class="mt-12 grid gap-6 md:grid-cols-3 animate-fade-in-up delay-100">
+    <div
+      class="card border border-[color:var(--sand-2)] bg-white/80 shadow-sm hover:-translate-y-1 transition-transform duration-300"
+    >
       <div class="card-body">
-        <h3>Guarded privacy</h3>
+        <h3 class="text-xl font-bold mb-2">{{ t("guarded_privacy") }}</h3>
         <p>
-          Seeker profiles are only visible to their selected matchmaker and to other matchmakers through proposal
-          summaries.
+          {{ t("guarded_privacy_desc") }}
         </p>
       </div>
     </div>
-    <div class="card border border-[color:var(--sand-2)] bg-white/80 shadow-sm">
+    <div
+      class="card border border-[color:var(--sand-2)] bg-white/80 shadow-sm hover:-translate-y-1 transition-transform duration-300"
+    >
       <div class="card-body">
-        <h3>Mediated communication</h3>
-        <p>There is no direct 1:1 chat in the MVP. Matchmakers manage proposals and help coordinate consent steps.</p>
+        <h3 class="text-xl font-bold mb-2">{{ t("mediated_communication") }}</h3>
+        <p>{{ t("mediated_communication_desc") }}</p>
       </div>
     </div>
-    <div class="card border border-[color:var(--sand-2)] bg-white/80 shadow-sm">
+    <div
+      class="card border border-[color:var(--sand-2)] bg-white/80 shadow-sm hover:-translate-y-1 transition-transform duration-300"
+    >
       <div class="card-body">
-        <h3>Sharia-aware workflows</h3>
+        <h3 class="text-xl font-bold mb-2">{{ t("Shariahh_aware") }}</h3>
         <p>
-          Misyar and Mutah proposals are strictly validated by sect. Wali requirements and consent trails are captured
-          in the proposal timeline.
+          {{ t("Shariahh_aware_desc") }}
         </p>
       </div>
     </div>

@@ -1,5 +1,5 @@
 <!--
-Copyright (C) 2026 Tazweej Team
+Copyright (C) 2026 Tazweej Online Team
 SPDX-License-Identifier: AGPL-3.0-only
 -->
 
@@ -19,31 +19,39 @@ SPDX-License-Identifier: AGPL-3.0-only
           <a href="/" class="flex items-center gap-3">
             <img src="../assets/logo.svg" alt="Tazweej" class="h-10 w-10" />
             <div class="leading-tight">
-              <div class="text-lg font-semibold tracking-tight">Tazweej</div>
-              <div class="text-xs text-[color:var(--ink-1)]">Privacy-first matchmaking</div>
+              <div class="text-lg font-semibold tracking-tight">Tazweej Online</div>
+              <div class="text-xs text-[color:var(--ink-1)]">
+                {{ t("privacy_first") }}
+              </div>
             </div>
           </a>
           <nav class="hidden items-center gap-4 md:flex">
-            <a :class="navClass('/')" href="/">Home</a>
-            <a :class="navClass('/compliance')" href="/compliance">Compliance</a>
-            <a :class="navClass('/disclaimer')" href="/disclaimer">Disclaimer</a>
-            <a v-if="!isAuthed" :class="navClass('/login')" href="/login">Login</a>
-            <a v-else :class="navClass('/onboarding/role')" href="/onboarding/role">Dashboard</a>
+            <a :class="navClass('/')" href="/">{{ t("home") }}</a>
+            <a :class="navClass('/compliance')" href="/compliance">{{ t("compliance") }}</a>
+            <a :class="navClass('/disclaimer')" href="/disclaimer">{{ t("disclaimer") }}</a>
+            <a v-if="!isAuthed" :class="navClass('/login')" href="/login">{{ t("login") }}</a>
+            <a v-else :class="navClass('/onboarding/role')" href="/onboarding/role">{{ t("dashboard") }}</a>
           </nav>
           <div class="hidden items-center gap-3 md:flex">
             <span v-if="roleLabel" class="badge badge-outline text-xs">{{ roleLabel }}</span>
             <span v-if="profileHint" class="badge badge-ghost text-xs">{{ profileHint }}</span>
+            <button class="btn btn-ghost btn-sm text-lg font-serif" @click="toggleLocale">
+              {{ currentLocale === "ar" ? "En" : "ع" }}
+            </button>
           </div>
         </div>
       </header>
 
       <div id="page-content" class="mx-auto w-full max-w-6xl px-6 pb-16 pt-8">
         <div class="md:hidden mb-6 flex flex-wrap gap-2">
-          <a :class="mobileNavClass('/')" href="/">Home</a>
-          <a :class="mobileNavClass('/compliance')" href="/compliance">Compliance</a>
-          <a :class="mobileNavClass('/disclaimer')" href="/disclaimer">Disclaimer</a>
-          <a v-if="!isAuthed" :class="mobileNavClass('/login')" href="/login">Login</a>
-          <a v-else :class="mobileNavClass('/onboarding/role')" href="/onboarding/role">Dashboard</a>
+          <a :class="mobileNavClass('/')" href="/">{{ t("home") }}</a>
+          <a :class="mobileNavClass('/compliance')" href="/compliance">{{ t("compliance") }}</a>
+          <a :class="mobileNavClass('/disclaimer')" href="/disclaimer">{{ t("disclaimer") }}</a>
+          <a v-if="!isAuthed" :class="mobileNavClass('/login')" href="/login">{{ t("login") }}</a>
+          <a v-else :class="mobileNavClass('/onboarding/role')" href="/onboarding/role">{{ t("dashboard") }}</a>
+          <button class="btn btn-ghost btn-sm text-lg font-serif" @click="toggleLocale">
+            {{ currentLocale === "ar" ? "En" : "ع" }}
+          </button>
         </div>
 
         <slot />
@@ -51,10 +59,10 @@ SPDX-License-Identifier: AGPL-3.0-only
 
       <footer class="border-t border-[color:var(--sand-2)]/70 bg-white/60 py-8 text-sm text-[color:var(--ink-1)]">
         <div class="mx-auto flex w-full max-w-6xl flex-col gap-2 px-6 md:flex-row md:items-center md:justify-between">
-          <div>© 2026 Tazweej. Open-source, not-for-profit matchmaking.</div>
+          <div>{{ t("rights_reserved") }}</div>
           <div class="flex flex-wrap gap-4">
-            <a href="/compliance">Sharia compliance</a>
-            <a href="/disclaimer">Disclaimer</a>
+            <a href="/compliance">{{ t("footer_compliance") }}</a>
+            <a href="/disclaimer">{{ t("disclaimer") }}</a>
             <a href="https://www.gnu.org/licenses/">AGPL-3.0</a>
           </div>
         </div>
@@ -64,12 +72,34 @@ SPDX-License-Identifier: AGPL-3.0-only
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { usePageContext } from "vike-vue/usePageContext";
+import { useI18n } from "vue-i18n";
 import { getMe } from "../telefunc/auth.telefunc";
 
 const pageContext = usePageContext();
+const { t, locale: currentLocale } = useI18n();
 const me = ref<Awaited<ReturnType<typeof getMe>> | null>(null);
+
+// const changeLocale = (newLocale: string) => {
+//   currentLocale.value = newLocale;
+// };
+
+const toggleLocale = () => {
+  currentLocale.value = currentLocale.value === "ar" ? "en" : "ar";
+};
+
+watch(
+  currentLocale,
+  (newLocale) => {
+    if (typeof document !== "undefined") {
+      const dir = newLocale === "ar" ? "rtl" : "ltr";
+      document.documentElement.setAttribute("dir", dir);
+      document.documentElement.setAttribute("lang", newLocale);
+    }
+  },
+  { immediate: true },
+);
 
 const isAuthed = computed(() => Boolean(pageContext.session?.user?.id));
 const roleLabel = computed(() => {

@@ -1,5 +1,5 @@
 <!--
-Copyright (C) 2026 Tazweej Team
+Copyright (C) 2026 Tazweej Online Team
 SPDX-License-Identifier: AGPL-3.0-only
 -->
 
@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-only
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1>Your Profile</h1>
-        <p class="text-sm text-[color:var(--ink-1)]">Update your private details and wali requirements.</p>
+        <p class="text-sm text-[color:var(--ink-1)]">Update your private details and Wali requirements.</p>
       </div>
       <a href="/app" class="btn btn-ghost">Back to dashboard</a>
     </div>

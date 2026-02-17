@@ -1,4 +1,4 @@
-// Copyright (C) 2026 Tazweej Team
+// Copyright (C) 2026 Tazweej Online Team
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { Session } from "@auth/core/types";

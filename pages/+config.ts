@@ -7,8 +7,8 @@ import vikeVue from "vike-vue/config";
 
 export default {
   // https://vike.dev/head-tags
-  title: "Tazweej",
-  description: "A privacy-first, Sharia-compliant matchmaking platform.",
+  title: "تزويج أونلاين",
+  description: "منصة تزويج، متوافقة مع الشريعة، وتحفظ الخصوصية.",
 
   passToClient: ["session"],
   extends: [vikeVue, vikePhoton],
