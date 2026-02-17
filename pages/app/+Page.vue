@@ -7,32 +7,32 @@ SPDX-License-Identifier: AGPL-3.0-only
   <div class="space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1>Your Dashboard</h1>
-        <p class="text-sm text-[color:var(--ink-1)]">Review proposals and manage your profile.</p>
+        <h1>{{ t("dashboard_title") }}</h1>
+        <p class="text-sm text-[color:var(--ink-1)]">{{ t("dashboard_desc") }}</p>
       </div>
-      <a href="/app/profile" class="btn btn-ghost">Edit profile</a>
+      <a href="/app/profile" class="btn btn-ghost">{{ t("edit_profile") }}</a>
     </div>
 
     <div v-if="!isAuthed" class="alert alert-warning">
-      <span>Please sign in to view your dashboard.</span>
-      <a href="/login" class="btn btn-sm btn-primary ml-auto">Sign in</a>
+      <span>{{ t("please_sign_in") }}</span>
+      <a href="/login" class="btn btn-sm btn-primary ml-auto">{{ t("sign_in") }}</a>
     </div>
 
     <div v-else class="card border border-[color:var(--sand-2)] bg-white/80 shadow-sm">
       <div class="card-body">
-        <h2 class="text-2xl">Your proposals</h2>
-        <div v-if="loading" class="text-sm">Loading proposals...</div>
+        <h2 class="text-2xl">{{ t("your_proposals") }}</h2>
+        <div v-if="loading" class="text-sm">{{ t("loading_proposals") }}</div>
         <div v-else-if="proposals.length === 0" class="text-sm text-[color:var(--ink-1)]">
-          No proposals yet. Your matchmaker will reach out when there is a match.
+          {{ t("no_proposals") }}
         </div>
         <div v-else class="overflow-x-auto">
           <table class="table">
             <thead>
               <tr>
-                <th>ID</th>
-                <th>Status</th>
-                <th>Marriage type</th>
-                <th>Counterparty</th>
+                <th>{{ t("table_id") }}</th>
+                <th>{{ t("table_status") }}</th>
+                <th>{{ t("table_marriage_type") }}</th>
+                <th>{{ t("table_counterparty") }}</th>
                 <th></th>
               </tr>
             </thead>
@@ -45,7 +45,7 @@ SPDX-License-Identifier: AGPL-3.0-only
                 <td>{{ proposal.marriageType }}</td>
                 <td>{{ proposal.counterpartyLabel }}</td>
                 <td>
-                  <a class="btn btn-ghost btn-sm" :href="`/app/proposals/${proposal.id}`">View</a>
+                  <a class="btn btn-ghost btn-sm" :href="`/app/proposals/${proposal.id}`">{{ t("view") }}</a>
                 </td>
               </tr>
             </tbody>
@@ -60,9 +60,11 @@ SPDX-License-Identifier: AGPL-3.0-only
 <script lang="ts" setup>
 import { computed, onMounted, ref } from "vue";
 import { usePageContext } from "vike-vue/usePageContext";
+import { useI18n } from "vue-i18n";
 import { listMyProposals } from "../../telefunc/seeker.telefunc";
 import { getMe } from "../../telefunc/auth.telefunc";
 
+const { t } = useI18n();
 const pageContext = usePageContext();
 const isAuthed = computed(() => Boolean(pageContext.session?.user?.id));
 const loading = ref(true);
@@ -84,13 +86,13 @@ onMounted(async () => {
   try {
     const me = await getMe();
     if (me.user.role !== "seeker") {
-      error.value = "You do not have seeker access.";
+      error.value = t("not_seeker_access");
       loading.value = false;
       return;
     }
     proposals.value = await listMyProposals();
   } catch (err) {
-    error.value = err instanceof Error ? err.message : "Unable to load proposals.";
+    error.value = err instanceof Error ? err.message : t("unable_load_proposals");
   } finally {
     loading.value = false;
   }

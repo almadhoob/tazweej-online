@@ -7,67 +7,67 @@ SPDX-License-Identifier: AGPL-3.0-only
   <div class="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
     <div class="card border border-[color:var(--sand-2)] bg-white/80 shadow-sm">
       <div class="card-body">
-        <h1>Create Your Seeker Profile</h1>
-        <p>Your profile is private and only shared with your selected matchmaker.</p>
+        <h1>{{ t("create_seeker_profile") }}</h1>
+        <p>{{ t("seeker_profile_desc") }}</p>
 
         <form class="mt-4 grid gap-4" @submit.prevent="submit">
           <div class="grid gap-4 md:grid-cols-2">
             <label class="form-control">
-              <span class="label-text">Gender</span>
+              <span class="label-text">{{ t("gender") }}</span>
               <select v-model="form.gender" class="select select-bordered" required>
-                <option value="">Select</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
+                <option value="">{{ t("select") }}</option>
+                <option value="male">{{ t("male") }}</option>
+                <option value="female">{{ t("female") }}</option>
               </select>
             </label>
             <label class="form-control">
-              <span class="label-text">Sect</span>
+              <span class="label-text">{{ t("sect") }}</span>
               <select v-model="form.sect" class="select select-bordered" required>
-                <option value="">Select</option>
-                <option value="sunni">Sunni</option>
-                <option value="shia">Shia</option>
+                <option value="">{{ t("select") }}</option>
+                <option value="sunni">{{ t("sunni") }}</option>
+                <option value="shia">{{ t("shia") }}</option>
               </select>
             </label>
           </div>
           <div class="grid gap-4 md:grid-cols-2">
             <label class="form-control">
-              <span class="label-text">Birth year</span>
+              <span class="label-text">{{ t("birth_year") }}</span>
               <input v-model.number="form.birthYear" type="number" class="input input-bordered" required />
             </label>
             <label class="form-control">
-              <span class="label-text">Location</span>
+              <span class="label-text">{{ t("location") }}</span>
               <input v-model="form.location" class="input input-bordered" required />
             </label>
           </div>
           <label class="form-control">
-            <span class="label-text">Preferences summary</span>
+            <span class="label-text">{{ t("preferences_summary") }}</span>
             <textarea v-model="form.preferences" class="textarea textarea-bordered" rows="3"></textarea>
           </label>
           <label class="form-control">
-            <span class="label-text">Private notes to matchmaker</span>
+            <span class="label-text">{{ t("private_notes") }}</span>
             <textarea v-model="form.privateNotes" class="textarea textarea-bordered" rows="3"></textarea>
           </label>
           <div class="form-control">
             <label class="label cursor-pointer justify-start gap-3">
               <input v-model="form.waliRequired" type="checkbox" class="checkbox" />
-              <span class="label-text">Wali involvement required</span>
+              <span class="label-text">{{ t("wali_involvement") }}</span>
             </label>
           </div>
           <div v-if="form.waliRequired" class="grid gap-4 md:grid-cols-2">
             <label class="form-control">
-              <span class="label-text">Wali name</span>
+              <span class="label-text">{{ t("wali_name") }}</span>
               <input v-model="form.waliName" class="input input-bordered" />
             </label>
             <label class="form-control">
-              <span class="label-text">Wali contact</span>
+              <span class="label-text">{{ t("wali_contact") }}</span>
               <input v-model="form.waliContact" class="input input-bordered" />
             </label>
           </div>
 
           <div class="mt-4">
-            <h3 class="text-2xl">Choose a matchmaker</h3>
-            <p class="text-sm text-[color:var(--ink-1)]">Only public cards are shown.</p>
-            <div v-if="loadingMatchmakers" class="mt-3 text-sm">Loading matchmakers...</div>
+            <h3 class="text-2xl">{{ t("choose_matchmaker") }}</h3>
+            <p class="text-sm text-[color:var(--ink-1)]">{{ t("only_public_cards") }}</p>
+            <div v-if="loadingMatchmakers" class="mt-3 text-sm">{{ t("loading_matchmakers") }}</div>
             <div v-else class="mt-4 grid gap-4 md:grid-cols-2">
               <label
                 v-for="matchmaker in matchmakers"
@@ -82,8 +82,8 @@ SPDX-License-Identifier: AGPL-3.0-only
                   <p class="text-sm">{{ matchmaker.location }}</p>
                   <div class="flex flex-wrap gap-2 text-xs">
                     <span class="badge badge-outline">{{ matchmaker.gender }}</span>
-                    <span class="badge badge-outline">{{ matchmaker.sectFocus || "all" }}</span>
-                    <span v-if="matchmaker.isVerified" class="badge badge-success">Verified</span>
+                    <span class="badge badge-outline">{{ matchmaker.sectFocus || t("all") }}</span>
+                    <span v-if="matchmaker.isVerified" class="badge badge-success">{{ t("verified") }}</span>
                   </div>
                   <p v-if="matchmaker.bio" class="text-sm">{{ matchmaker.bio }}</p>
                 </div>
@@ -92,7 +92,7 @@ SPDX-License-Identifier: AGPL-3.0-only
           </div>
 
           <button class="btn btn-primary mt-4" type="submit" :disabled="busy">
-            {{ busy ? "Saving..." : "Create profile" }}
+            {{ busy ? t("saving") : t("create_profile") }}
           </button>
           <div v-if="error" class="alert alert-warning text-sm">{{ error }}</div>
         </form>
@@ -100,10 +100,10 @@ SPDX-License-Identifier: AGPL-3.0-only
     </div>
     <div class="card border border-[color:var(--sand-2)] bg-white/80 shadow-sm">
       <div class="card-body">
-        <h2 class="text-2xl">Privacy safeguards</h2>
-        <p>Your profile is not publicly listed. Matchmakers will only see your details after you select them.</p>
+        <h2 class="text-2xl">{{ t("privacy_safeguards") }}</h2>
+        <p>{{ t("privacy_safeguards_desc") }}</p>
         <div class="alert bg-[color:var(--sand-1)] text-sm">
-          <span>Misyar and Mutah proposals are validated by sect before sending.</span>
+          <span>{{ t("sect_validation_notice") }}</span>
         </div>
       </div>
     </div>
@@ -113,12 +113,15 @@ SPDX-License-Identifier: AGPL-3.0-only
 <script lang="ts" setup>
 import { onMounted, ref } from "vue";
 import { usePageContext } from "vike-vue/usePageContext";
+import { useI18n } from "vue-i18n";
 import {
   createOrUpdateSeekerProfile,
   listMatchmakersPublic,
   chooseMatchmaker,
 } from "../../../telefunc/onboarding.telefunc";
 import { getMe } from "../../../telefunc/auth.telefunc";
+
+const { t } = useI18n();
 
 const pageContext = usePageContext();
 const busy = ref(false);
@@ -154,7 +157,7 @@ onMounted(async () => {
   try {
     const me = await getMe();
     if (me.user.role !== "seeker") {
-      error.value = "Your account is not set as a seeker.";
+      error.value = t("not_seeker");
       return;
     }
     if (me.seekerProfile && me.seekerProfile.matchmakerId) {
@@ -162,13 +165,13 @@ onMounted(async () => {
       return;
     }
   } catch (err) {
-    error.value = err instanceof Error ? err.message : "Unable to load profile.";
+    error.value = err instanceof Error ? err.message : t("unable_load_profile");
   }
 
   try {
     matchmakers.value = await listMatchmakersPublic();
   } catch (err) {
-    error.value = err instanceof Error ? err.message : "Unable to load matchmakers.";
+    error.value = err instanceof Error ? err.message : t("unable_load_matchmakers");
   } finally {
     loadingMatchmakers.value = false;
   }
@@ -191,12 +194,12 @@ const submit = async () => {
       privateNotes: form.value.privateNotes || null,
     });
     if (!form.value.matchmakerId) {
-      throw new Error("Please select a matchmaker.");
+      throw new Error(t("select_matchmaker_error"));
     }
     await chooseMatchmaker(form.value.matchmakerId);
     window.location.href = "/app";
   } catch (err) {
-    error.value = err instanceof Error ? err.message : "Unable to save profile.";
+    error.value = err instanceof Error ? err.message : t("unable_save_profile");
   } finally {
     busy.value = false;
   }

@@ -7,42 +7,42 @@ SPDX-License-Identifier: AGPL-3.0-only
   <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
     <div class="card border border-[color:var(--sand-2)] bg-white/80 shadow-sm">
       <div class="card-body">
-        <h1>Create Your Matchmaker Card</h1>
-        <p>This public card helps seekers choose you without exposing their profiles.</p>
+        <h1>{{ t("create_matchmaker_card") }}</h1>
+        <p>{{ t("matchmaker_card_desc") }}</p>
         <form class="mt-4 grid gap-4" @submit.prevent="submit">
           <label class="form-control">
-            <span class="label-text">Display name</span>
+            <span class="label-text">{{ t("display_name") }}</span>
             <input v-model="form.displayName" class="input input-bordered" required />
           </label>
           <div class="grid gap-4 md:grid-cols-2">
             <label class="form-control">
-              <span class="label-text">Gender</span>
+              <span class="label-text">{{ t("gender") }}</span>
               <select v-model="form.gender" class="select select-bordered" required>
-                <option value="">Select</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
+                <option value="">{{ t("select") }}</option>
+                <option value="male">{{ t("male") }}</option>
+                <option value="female">{{ t("female") }}</option>
               </select>
             </label>
             <label class="form-control">
-              <span class="label-text">Sect focus</span>
+              <span class="label-text">{{ t("sect_focus") }}</span>
               <select v-model="form.sectFocus" class="select select-bordered">
-                <option value="">All seekers</option>
-                <option value="sunni">Sunni</option>
-                <option value="shia">Shia</option>
-                <option value="both">Both</option>
+                <option value="">{{ t("all_seekers") }}</option>
+                <option value="sunni">{{ t("sunni") }}</option>
+                <option value="shia">{{ t("shia") }}</option>
+                <option value="both">{{ t("both") }}</option>
               </select>
             </label>
           </div>
           <label class="form-control">
-            <span class="label-text">Location</span>
+            <span class="label-text">{{ t("location") }}</span>
             <input v-model="form.location" class="input input-bordered" required />
           </label>
           <label class="form-control">
-            <span class="label-text">Short bio</span>
+            <span class="label-text">{{ t("short_bio") }}</span>
             <textarea v-model="form.bio" class="textarea textarea-bordered" rows="4"></textarea>
           </label>
           <button class="btn btn-primary" type="submit" :disabled="busy">
-            {{ busy ? "Saving..." : "Create card" }}
+            {{ busy ? t("saving") : t("create_card") }}
           </button>
           <div v-if="error" class="alert alert-warning text-sm">{{ error }}</div>
         </form>
@@ -50,13 +50,12 @@ SPDX-License-Identifier: AGPL-3.0-only
     </div>
     <div class="card border border-[color:var(--sand-2)] bg-white/80 shadow-sm">
       <div class="card-body">
-        <h2 class="text-2xl">Privacy reminder</h2>
+        <h2 class="text-2xl">{{ t("privacy_reminder") }}</h2>
         <p>
-          Seekers are never publicly listed. Your card is visible so seekers can choose you, but their details are only
-          shared through proposals.
+          {{ t("privacy_reminder_desc") }}
         </p>
         <div class="alert bg-[color:var(--sand-1)] text-sm">
-          <span>Verification badges are placeholders in MVP and should be manually validated.</span>
+          <span>{{ t("verification_notice") }}</span>
         </div>
       </div>
     </div>
@@ -66,8 +65,11 @@ SPDX-License-Identifier: AGPL-3.0-only
 <script lang="ts" setup>
 import { onMounted, ref } from "vue";
 import { usePageContext } from "vike-vue/usePageContext";
+import { useI18n } from "vue-i18n";
 import { createMatchmakerProfile } from "../../../telefunc/onboarding.telefunc";
 import { getMe } from "../../../telefunc/auth.telefunc";
+
+const { t } = useI18n();
 
 const pageContext = usePageContext();
 const busy = ref(false);
@@ -85,14 +87,14 @@ onMounted(async () => {
   try {
     const me = await getMe();
     if (me.user.role !== "matchmaker") {
-      error.value = "Your account is not set as a matchmaker.";
+      error.value = t("not_matchmaker");
       return;
     }
     if (me.matchmakerProfile) {
       window.location.href = "/m";
     }
   } catch (err) {
-    error.value = err instanceof Error ? err.message : "Unable to load profile.";
+    error.value = err instanceof Error ? err.message : t("unable_load_profile");
   }
 });
 
@@ -110,7 +112,7 @@ const submit = async () => {
     });
     window.location.href = "/m";
   } catch (err) {
-    error.value = err instanceof Error ? err.message : "Unable to save card.";
+    error.value = err instanceof Error ? err.message : t("unable_save_card");
   } finally {
     busy.value = false;
   }
